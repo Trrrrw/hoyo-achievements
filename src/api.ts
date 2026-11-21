@@ -1,5 +1,5 @@
 import { CatalogNetworkError, withOfflineCatalog } from "./offline-catalog";
-import type { Catalog, Game, Achievement, Group } from "./types";
+import { games, type Catalog, type Game, type Achievement, type Group } from "./types";
 import { visibleCatalog } from "./catalog-visibility";
 const base = (
   import.meta.env.VITE_AKASHA_URL ||
@@ -59,4 +59,31 @@ async function loadCatalog(game: Game, signal: AbortSignal): Promise<Catalog> {
 
 export function getCatalog(game: Game, signal: AbortSignal): Promise<Catalog> {
   return withOfflineCatalog(game, () => loadCatalog(game, signal));
+}
+
+interface GameSummaryItem {
+  id: string;
+  icon: string | null;
+  icon_variants?: { size: number; url: string }[];
+}
+
+function resolveAssetUrl(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  return url.startsWith("/") ? `${base}${url}` : url;
+}
+
+export async function getGameIcons(
+  signal: AbortSignal,
+): Promise<Partial<Record<Game, string>>> {
+  const response = await get<{ items: GameSummaryItem[] }>("/games", signal);
+  const icons: Partial<Record<Game, string>> = {};
+  for (const item of response.items) {
+    if (!Object.hasOwn(games, item.id)) continue;
+    const rawUrl =
+      item.icon_variants?.find((variant) => variant.size === 64)?.url ??
+      item.icon;
+    const resolved = resolveAssetUrl(rawUrl);
+    if (resolved) icons[item.id as Game] = resolved;
+  }
+  return icons;
 }

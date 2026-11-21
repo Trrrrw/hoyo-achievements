@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { games, type Catalog, type Game } from "../types";
 import { Icon } from "../ui";
 
@@ -7,9 +8,33 @@ interface GameCategorySidebarProps {
   catalog: Catalog | undefined;
   totalItems: number;
   groupCounts: Map<string, number>;
+  gameIcons: Partial<Record<Game, string>>;
   onSelectGame: (game: Game) => void;
   onSelectGroup: (groupId: string) => void;
   onOpenSettings: () => void;
+}
+
+function GameBadge({ id, iconUrl }: { id: Game; iconUrl: string | undefined }) {
+  const [failedUrl, setFailedUrl] = useState<string>();
+
+  if (iconUrl && failedUrl !== iconUrl) {
+    return (
+      <img
+        src={iconUrl}
+        alt=""
+        width="22"
+        height="22"
+        className="game-icon"
+        onError={() => setFailedUrl(iconUrl)}
+      />
+    );
+  }
+
+  return (
+    <span className="game-symbol" aria-hidden="true">
+      {id === "ys" ? "✦" : id === "sr" ? "✧" : "Z"}
+    </span>
+  );
 }
 
 export function GameCategorySidebar({
@@ -18,6 +43,7 @@ export function GameCategorySidebar({
   catalog,
   totalItems,
   groupCounts,
+  gameIcons,
   onSelectGame,
   onSelectGroup,
   onOpenSettings,
@@ -25,20 +51,21 @@ export function GameCategorySidebar({
   return (
     <aside className="sidebar">
       <nav className="game-tabs" aria-label="选择游戏">
-        {Object.entries(games).map(([id, name]) => (
-          <button
-            key={id}
-            type="button"
-            className={game === id ? "game-tab active" : "game-tab"}
-            aria-pressed={game === id}
-            onClick={() => onSelectGame(id as Game)}
-          >
-            <span className="game-symbol" aria-hidden="true">
-              {id === "ys" ? "✦" : id === "sr" ? "✧" : "Z"}
-            </span>
-            <span>{name}</span>
-          </button>
-        ))}
+        {Object.entries(games).map(([id, name]) => {
+          const gameKey = id as Game;
+          return (
+            <button
+              key={id}
+              type="button"
+              className={game === gameKey ? "game-tab active" : "game-tab"}
+              aria-pressed={game === gameKey}
+              onClick={() => onSelectGame(gameKey)}
+            >
+              <GameBadge id={gameKey} iconUrl={gameIcons[gameKey]} />
+              <span>{name}</span>
+            </button>
+          );
+        })}
       </nav>
 
       <div className="sidebar-caption">

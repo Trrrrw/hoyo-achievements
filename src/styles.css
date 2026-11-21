@@ -263,12 +263,22 @@ p {
   font-weight: 600;
 }
 
+.game-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
 .game-symbol {
-  width: 18px;
+  width: 22px;
   font-size: 16px;
   font-weight: 700;
   line-height: 1;
   text-align: center;
+  flex-shrink: 0;
 }
 
 .sidebar-caption {

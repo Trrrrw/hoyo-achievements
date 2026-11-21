@@ -13,6 +13,7 @@ import { GameCategorySidebar } from "./components/GameCategorySidebar";
 import { SyncBackupModal } from "./components/SyncBackupModal";
 import { useAchievementStore } from "./hooks/useAchievementStore";
 import { useCatalog } from "./hooks/useCatalog";
+import { useGameIcons } from "./hooks/useGameIcons";
 import { recordKey, storageKey, type updateRecord } from "./state";
 import { games, type Achievement, type Game } from "./types";
 import { Icon } from "./ui";
@@ -46,6 +47,7 @@ export default function App() {
 
   const importRef = useRef<HTMLInputElement>(null);
   const { catalog, items, loading, error, refresh, retry } = useCatalog(game);
+  const gameIcons = useGameIcons();
 
   useEffect(() => {
     if (!notice) return;
@@ -180,6 +182,7 @@ export default function App() {
           catalog={catalog}
           totalItems={items.length}
           groupCounts={groupCounts}
+          gameIcons={gameIcons}
           onSelectGame={handleSelectGame}
           onSelectGroup={handleSelectGroup}
           onOpenSettings={() => setSettingsOpen(true)}
