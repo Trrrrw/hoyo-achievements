@@ -709,12 +709,6 @@ p {
   overflow-wrap: anywhere;
 }
 
-.achievement-category {
-  font-size: 11.5px;
-  color: var(--ink-muted);
-  margin-top: 5px;
-}
-
 .hidden-badge {
   font-size: 11px;
   font-weight: 500;

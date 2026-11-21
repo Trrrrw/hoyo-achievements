@@ -51,7 +51,6 @@ export function AchievementRow({
             {a.hidden === true && <span className="hidden-badge">隐藏</span>}
           </span>
           <span className="achievement-description">{a.description}</span>
-          <span className="achievement-category">{a.group_name}</span>
         </button>
         <span className="achievement-reward">
           <Icon name="star" size={18} />
@@ -86,7 +85,6 @@ export function AchievementRow({
           }
         >
           <span className="achievement-title">{a.name}</span>
-          <span className="achievement-category">{a.group_name}</span>
         </button>
         <span className="series-count">
           已完成 {completed} / {series.stages.length} 阶段
