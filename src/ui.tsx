@@ -15,7 +15,25 @@ export type IconName =
   | "sun-moon";
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  if (name === "sun-moon") {
+  if (name === "sun" || name === "moon" || name === "sun-moon") {
+    const themePaths = {
+      sun: [
+        "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
+        "M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7",
+      ],
+      moon: [
+        "M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008",
+      ],
+      "sun-moon": [
+        "M9.173 14.83a4 4 0 1 1 5.657 -5.657",
+        "M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914",
+        "M3 12h1",
+        "M12 3v1",
+        "M5.6 5.6l.7 .7",
+        "M3 21l18 -18",
+      ],
+    }[name];
+
     return (
       <svg
         width={size}
@@ -23,18 +41,19 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" stroke="none" />
+        {themePaths.map((d, index) => (
+          <path key={index} d={d} />
+        ))}
       </svg>
     );
   }
 
-  const paths: Record<Exclude<IconName, "sun-moon">, string> = {
+  const paths: Record<Exclude<IconName, "sun" | "moon" | "sun-moon">, string> = {
     star: "M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z",
     search: "M21 21 16 16M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
     close: "m6 6 12 12M6 18 18 6",
@@ -44,8 +63,6 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     upload: "M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5",
     settings: "M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6",
     chevron: "m9 5 7 7-7 7",
-    sun: "M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
-    moon: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z",
   };
   return (
     <svg
