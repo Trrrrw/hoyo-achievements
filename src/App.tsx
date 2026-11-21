@@ -114,6 +114,13 @@ export default function App() {
     catalog && !loading && !error && !store.storageError,
   );
 
+  function handleBackToTop() {
+    window.scrollTo({ top: 0, behavior: "auto" });
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+  }
+
   function handleSelectGame(nextGame: Game) {
     if (nextGame === game) return;
     setGame(nextGame);
@@ -342,6 +349,7 @@ export default function App() {
                 <Virtuoso
                   useWindowScroll
                   data={filtered}
+                  defaultItemHeight={84}
                   overscan={400}
                   computeItemKey={(_, entry) => entry.id}
                   itemContent={(_, entry) => (
@@ -373,7 +381,7 @@ export default function App() {
           className="back-to-top"
           aria-label="回到顶部"
           title="回到顶部"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={handleBackToTop}
         >
           <Icon name="arrow-up" size={18} />
         </button>
