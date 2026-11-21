@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Virtuoso } from "react-virtuoso";
 import { AchievementRow } from "./AchievementRow";
 import { usePwa } from "./Pwa";
 import {
@@ -19,8 +20,6 @@ import { games, type Achievement, type Game } from "./types";
 import { Icon } from "./ui";
 import { exportUiaf, importProgress } from "./uiaf";
 
-const PAGE_SIZE = 20;
-
 function formatReward(achievement: Achievement): string {
   return achievement.rewards.length
     ? achievement.rewards
@@ -37,7 +36,7 @@ export default function App() {
   const [group, setGroup] = useState("all");
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | "todo" | "done">("all");
-  const [page, setPage] = useState(1);
+  const [showBackTop, setShowBackTop] = useState(false);
 
   const [selected, setSelected] = useState<Achievement>();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -54,6 +53,13 @@ export default function App() {
     const timer = window.setTimeout(() => setNotice(""), 5000);
     return () => window.clearTimeout(timer);
   }, [notice]);
+
+  useEffect(() => {
+    const onScroll = () => setShowBackTop(window.scrollY > 360);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const series = useMemo(() => groupAchievementStages(items), [items]);
   const filtered = useMemo(
@@ -98,8 +104,6 @@ export default function App() {
     ? (groupCounts.get(activeGroup.id) ?? 0)
     : completedCount;
 
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const visiblePage = Math.min(page, pageCount);
   const rewardName = game === "ys" ? "原石" : game === "sr" ? "星琼" : "菲林";
 
   const selectedSeries = selected
@@ -117,12 +121,12 @@ export default function App() {
     setQuery("");
     setStatus("all");
     setSelected(undefined);
-    setPage(1);
+    window.scrollTo({ top: 0 });
   }
 
   function handleSelectGroup(nextGroup: string) {
     setGroup(nextGroup);
-    setPage(1);
+    window.scrollTo({ top: 0 });
   }
 
   function handleEdit(
@@ -140,7 +144,9 @@ export default function App() {
       const raw = store.storageError
         ? (localStorage.getItem(storageKey) ?? "null")
         : JSON.stringify(
-            format === "uiaf" ? exportUiaf(store.current(), items) : store.current(),
+            format === "uiaf"
+              ? exportUiaf(store.current(), items)
+              : store.current(),
             null,
             2,
           );
@@ -242,10 +248,7 @@ export default function App() {
                     role="tab"
                     aria-selected={status === value}
                     className={status === value ? "active" : ""}
-                    onClick={() => {
-                      setStatus(value);
-                      setPage(1);
-                    }}
+                    onClick={() => setStatus(value)}
                   >
                     {label}
                   </button>
@@ -258,19 +261,13 @@ export default function App() {
                   aria-label="搜索成就"
                   placeholder="搜索成就名称、描述或 ID"
                   value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setPage(1);
-                  }}
+                  onChange={(e) => setQuery(e.target.value)}
                 />
                 {query && (
                   <button
                     type="button"
                     aria-label="清空搜索"
-                    onClick={() => {
-                      setQuery("");
-                      setPage(1);
-                    }}
+                    onClick={() => setQuery("")}
                   >
                     <Icon name="close" size={15} />
                   </button>
@@ -335,22 +332,20 @@ export default function App() {
                     setQuery("");
                     setStatus("all");
                     setGroup("all");
-                    setPage(1);
                   }}
                 >
                   查看全部成就
                 </button>
               </div>
             ) : (
-              <ul className="achievement-list">
-                {filtered
-                  .slice(
-                    (visiblePage - 1) * PAGE_SIZE,
-                    visiblePage * PAGE_SIZE,
-                  )
-                  .map((entry) => (
+              <div className="achievement-list" role="list">
+                <Virtuoso
+                  useWindowScroll
+                  data={filtered}
+                  overscan={400}
+                  computeItemKey={(_, entry) => entry.id}
+                  itemContent={(_, entry) => (
                     <AchievementRow
-                      key={entry.id}
                       series={entry}
                       document={store.document}
                       game={game}
@@ -359,42 +354,8 @@ export default function App() {
                       onSelect={setSelected}
                       reward={formatReward}
                     />
-                  ))}
-              </ul>
-            )}
-
-            {!loading && !error && filtered.length > 0 && (
-              <div className="pagination tabular-nums">
-                <span>
-                  第 {(visiblePage - 1) * PAGE_SIZE + 1}–
-                  {Math.min(visiblePage * PAGE_SIZE, filtered.length)} 项，共{" "}
-                  {filtered.length} 项
-                </span>
-                <nav aria-label="分页">
-                  <button
-                    type="button"
-                    disabled={visiblePage <= 1}
-                    onClick={() => {
-                      setPage(visiblePage - 1);
-                      window.scrollTo({ top: 0 });
-                    }}
-                  >
-                    上一页
-                  </button>
-                  <span>
-                    {visiblePage} / {pageCount}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={visiblePage >= pageCount}
-                    onClick={() => {
-                      setPage(visiblePage + 1);
-                      window.scrollTo({ top: 0 });
-                    }}
-                  >
-                    下一页
-                  </button>
-                </nav>
+                  )}
+                />
               </div>
             )}
           </section>
@@ -405,6 +366,18 @@ export default function App() {
           </footer>
         </main>
       </div>
+
+      {showBackTop && (
+        <button
+          type="button"
+          className="back-to-top"
+          aria-label="回到顶部"
+          title="回到顶部"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          <Icon name="arrow-up" size={18} />
+        </button>
+      )}
 
       {notice && !selected && !settingsOpen && !exportOpen && (
         <div className="toast" role="status">

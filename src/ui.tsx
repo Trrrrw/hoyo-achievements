@@ -10,6 +10,7 @@ export type IconName =
   | "upload"
   | "settings"
   | "chevron"
+  | "arrow-up"
   | "sun"
   | "moon"
   | "sun-moon";
@@ -63,6 +64,7 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     upload: "M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5",
     settings: "M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6",
     chevron: "m9 5 7 7-7 7",
+    "arrow-up": "M12 5v14m6-8-6-6-6 6",
   };
   return (
     <svg

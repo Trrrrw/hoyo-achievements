@@ -43,7 +43,10 @@ export function AchievementRow({
   );
   if (series.stages.length === 1)
     return (
-      <li className={`achievement-row ${done ? "is-complete" : ""}`}>
+      <div
+        role="listitem"
+        className={`achievement-row ${done ? "is-complete" : ""}`}
+      >
         {completion(a, `完成 ${a.name}`)}
         <button className="achievement-body" onClick={() => onSelect(a)}>
           <span className="achievement-title">
@@ -63,10 +66,11 @@ export function AchievementRow({
         >
           <Icon name="chevron" size={17} />
         </button>
-      </li>
+      </div>
     );
   return (
-    <li
+    <div
+      role="listitem"
       className={`achievement-series ${completed === series.stages.length ? "is-complete" : ""}`}
     >
       <div className="series-heading">
@@ -122,6 +126,6 @@ export function AchievementRow({
           );
         })}
       </ol>
-    </li>
+    </div>
   );
 }

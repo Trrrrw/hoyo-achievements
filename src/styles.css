@@ -606,7 +606,6 @@ p {
 .achievement-list {
   margin: 0;
   padding: 0;
-  list-style: none;
 }
 
 .achievement-row {
@@ -618,8 +617,8 @@ p {
   transition: background-color 0.15s;
 }
 
-.achievement-row:last-child,
-.achievement-series:last-child {
+[data-item-index]:last-child > .achievement-row,
+[data-item-index]:last-child > .achievement-series {
   border-bottom: 0;
 }
 
@@ -827,34 +826,24 @@ p {
   color: var(--accent-primary);
 }
 
-/* 分页 */
-.pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  border-top: 1px solid var(--border-subtle);
-  padding: 14px 20px;
-  color: var(--ink-muted);
-  font-size: 12.5px;
-}
-
-.pagination nav {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pagination button {
-  font-size: 13px;
-  padding: 5px 12px;
+/* 回到顶部按钮 */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--border-strong);
-  border-radius: 6px;
+  border-radius: 50%;
   background: var(--bg-surface);
   color: var(--ink-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
-.pagination button:hover:not(:disabled) {
+.back-to-top:hover {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
 }
@@ -1517,10 +1506,9 @@ p {
     margin-left: 34px;
   }
 
-  .pagination {
-    flex-direction: column;
-    gap: 10px;
-    padding: 14px;
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
   }
 
   .overlay-body {
