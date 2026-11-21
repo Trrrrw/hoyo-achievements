@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { davUrl, syncWebDav } from "./webdav";
 import { emptyDocument, type Document } from "./state";
 const config = {

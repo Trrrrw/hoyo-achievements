@@ -12,20 +12,21 @@
 
 ## 本地运行
 
-```powershell
-bun install --frozen-lockfile
-bun run dev
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 访问 `http://127.0.0.1:5176`，开发代理连接 `http://127.0.0.1:7040` 的本地 Akasha
 
-如需连接另一套本地后端，可在启动前设置 `AKASHA_DEV_PROXY`，例如 `$env:AKASHA_DEV_PROXY="http://127.0.0.1:7042"`
+如需连接另一套本地后端，可在启动前设置 `AKASHA_DEV_PROXY`，例如 `AKASHA_DEV_PROXY="http://127.0.0.1:7042"`
 
 生产构建默认连接 `https://akasha.trrw.cn`，可用 `VITE_AKASHA_URL` 指定其他 Akasha 地址，构建时不会包含任何数据写入凭据
 
-```powershell
-bun run test
-bun run build
+```bash
+pnpm lint
+pnpm test
+pnpm build
 ```
 
 ## UIAF 导入导出
@@ -67,7 +68,7 @@ bun run build
 
 生产构建会生成带内容版本号的 Service Worker，缓存页面与本地静态资源。完整游戏目录另存 IndexedDB，网络中断时显示目录保存日期；从未加载的游戏无法离线初始化。离线勾选与搜索仍可使用，WebDAV / Gist 同步需联网
 
-新版本就绪后在“同步与备份”弹窗显示“刷新更新”，由用户点击后切换，避免自动刷新打断操作。开发模式不注册 Service Worker；用 `bun run build` 后运行 `bunx vite preview --host 127.0.0.1 --port 5177` 验证 PWA。清除站点数据仍会清除本机进度，请定期导出备份
+新版本就绪后在“同步与备份”弹窗显示“刷新更新”，由用户点击后切换，避免自动刷新打断操作。开发模式不注册 Service Worker；用 `pnpm build` 后运行 `pnpm preview --host 127.0.0.1 --port 5177` 验证 PWA。清除站点数据仍会清除本机进度，请定期导出备份
 
 ## 数据边界
 
@@ -86,10 +87,8 @@ bun run build
 3. 选择已完成或未完成筛选，导出 JSON 后在另一浏览器导入
 4. 配置支持跨域的 WebDAV，在两台设备分别修改不同成就后同步，确认合并结果
 
-提交、推送和发布前先完成本地验收
-
 ## 部署
 
-EdgeOne Makers 项目 `hoyo-achievements` 关联本仓库的 `main` 分支，推送后自动部署到 `ach.trrw.cn`。构建预设为 Vite，安装命令为 `bun install`，构建命令为 `bun run build`，输出目录为 `dist`
+EdgeOne Makers 项目 `hoyo-achievements` 关联本仓库的 `main` 分支，推送后自动部署到 `ach.trrw.cn`。构建预设为 Vite，安装命令为 `pnpm install --frozen-lockfile`，构建命令为 `pnpm run build`，输出目录为 `dist`
 
 部署使用公开 Akasha API；浏览器中的个人进度不会随部署迁移。从本地预览迁移到正式域名时，可先导出全部游戏备份，再在正式网站导入

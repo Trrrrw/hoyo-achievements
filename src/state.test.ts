@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { mergeDocuments, validateDocument, type Document } from "./state";
 const state = (
   completed: boolean,

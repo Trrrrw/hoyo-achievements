@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { CatalogCache } from "./catalog-cache";
 import type { Catalog } from "./types";
 

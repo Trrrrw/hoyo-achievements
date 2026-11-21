@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, test } from "vitest";
 import { createGist, gistId, syncGist } from "./gist";
 import { syncFile, type ProgressFile } from "./file-sync";
 import { emptyDocument, type Document } from "./state";
