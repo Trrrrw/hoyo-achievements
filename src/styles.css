@@ -721,16 +721,29 @@ p {
 
 .achievement-reward {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 5px;
+  gap: 5px 8px;
   color: var(--accent-gold);
   font-size: 12.5px;
   font-weight: 500;
-  max-width: 150px;
+  max-width: 160px;
   line-height: 1.5;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.reward-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.reward-icon {
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .achievement-reward svg {
@@ -1033,7 +1046,8 @@ p {
 
 .detail-reward {
   display: inline-flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   align-items: center;
   color: var(--accent-gold);
   font-size: 13.5px;

@@ -7,6 +7,7 @@ import {
 } from "../state";
 import type { Achievement, Game } from "../types";
 import { Icon, Overlay } from "../ui";
+import { RewardList } from "./RewardList";
 
 interface AchievementDetailModalProps {
   selected: Achievement;
@@ -15,7 +16,6 @@ interface AchievementDetailModalProps {
   game: Game;
   storageError: boolean;
   notice: string;
-  rewardText: string;
   onClose: () => void;
   onSelectStage: (stage: Achievement) => void;
   onEdit: (
@@ -31,7 +31,6 @@ export function AchievementDetailModal({
   game,
   storageError,
   notice,
-  rewardText,
   onClose,
   onSelectStage,
   onEdit,
@@ -73,8 +72,7 @@ export function AchievementDetailModal({
       <p className="detail-description">{selected.description}</p>
 
       <div className="detail-reward">
-        <Icon name="star" size={16} />
-        <span>{rewardText}</span>
+        <RewardList game={game} rewards={selected.rewards} iconSize={20} />
       </div>
 
       <nav className="detail-search-links" aria-label="搜索成就攻略">

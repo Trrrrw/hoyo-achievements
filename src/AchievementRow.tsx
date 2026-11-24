@@ -1,4 +1,5 @@
 import { Icon } from "./ui";
+import { RewardList } from "./components/RewardList";
 import type { Achievement, Game } from "./types";
 import { recordKey, type Document } from "./state";
 import type { AchievementSeries } from "./achievement-series";
@@ -10,7 +11,6 @@ export function AchievementRow({
   disabled,
   edit,
   onSelect,
-  reward,
 }: {
   series: AchievementSeries;
   document: Document;
@@ -18,7 +18,6 @@ export function AchievementRow({
   disabled: boolean;
   edit: (a: Achievement, patch: { completed: boolean }) => void;
   onSelect: (a: Achievement) => void;
-  reward: (a: Achievement) => string;
 }) {
   const a = series.stages[0];
   const done = document.records[recordKey(game, a.id)]?.completed ?? false;
@@ -56,8 +55,7 @@ export function AchievementRow({
           <span className="achievement-description">{a.description}</span>
         </button>
         <span className="achievement-reward">
-          <Icon name="star" size={18} />
-          <span>{reward(a)}</span>
+          <RewardList game={game} rewards={a.rewards} iconSize={20} />
         </span>
         <button
           className="row-open"
@@ -119,8 +117,7 @@ export function AchievementRow({
                 </span>
               </button>
               <span className="achievement-reward">
-                <Icon name="star" size={16} />
-                <span>{reward(stage)}</span>
+                <RewardList game={game} rewards={stage.rewards} iconSize={18} />
               </span>
             </li>
           );

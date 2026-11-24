@@ -20,14 +20,6 @@ import { games, type Achievement, type Game } from "./types";
 import { Icon } from "./ui";
 import { exportUiaf, importProgress } from "./uiaf";
 
-function formatReward(achievement: Achievement): string {
-  return achievement.rewards.length
-    ? achievement.rewards
-        .map((r) => `${r.name ?? r.item_id} × ${r.count}`)
-        .join("、")
-    : "暂无奖励数据";
-}
-
 export default function App() {
   const pwa = usePwa();
   const store = useAchievementStore();
@@ -360,7 +352,6 @@ export default function App() {
                       disabled={Boolean(store.storageError)}
                       edit={handleEdit}
                       onSelect={setSelected}
-                      reward={formatReward}
                     />
                   )}
                 />
@@ -408,7 +399,6 @@ export default function App() {
           game={game}
           storageError={Boolean(store.storageError)}
           notice={notice}
-          rewardText={formatReward(selected)}
           onClose={() => setSelected(undefined)}
           onSelectStage={setSelected}
           onEdit={handleEdit}
