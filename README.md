@@ -92,3 +92,7 @@ pnpm build
 EdgeOne Makers 项目 `hoyo-achievements` 关联本仓库的 `main` 分支，推送后自动部署到 `ach.trrw.cn`。构建预设为 Vite，安装命令为 `pnpm install --frozen-lockfile`，构建命令为 `pnpm run build`，输出目录为 `dist`
 
 部署使用公开 Akasha API；浏览器中的个人进度不会随部署迁移。从本地预览迁移到正式域名时，可先导出全部游戏备份，再在正式网站导入
+
+## 许可证
+
+本项目原创代码采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)，不向 Anthropic 及协议列明的其他排除方授权。第三方依赖及游戏素材保留各自的许可与权利归属。
